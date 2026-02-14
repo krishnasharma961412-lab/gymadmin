@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Fit - Admin Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="admin-sidebar" id="adminSidebar">
+            <div class="admin-logo">
+                <img src="logo.png" alt="Dream Fit">
+                <h2>Admin</h2>
+            </div>
+
+            <ul class="admin-nav">
+                <li class="admin-nav-item">
+                    <a class="admin-nav-link active" data-section="dashboard">
+                        📊 Dashboard
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a class="admin-nav-link" data-section="members">
+                        👥 Members
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a class="admin-nav-link" data-section="plans">
+                        💳 Plans
+                    </a>
+                </li>
+                <li class="admin-nav-item">
+                    <a class="admin-nav-link" data-section="offers">
+                        🎁 Offers
+                    </a>
+                </li>
+            </ul>
+
+            <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="content-section active">
+                <div class="admin-header">
+                    <h1>Dashboard</h1>
+                    <p>Manage your gym operations from one place</p>
+                </div>
+
+                <div class="stats-cards">
+                    <div class="stat-card-admin">
+                        <h3>Total Members</h3>
+                        <div class="value" id="totalMembers">0</div>
+                    </div>
+                    <div class="stat-card-admin">
+                        <h3>Active Plans</h3>
+                        <div class="value" id="activePlans">0</div>
+                    </div>
+                    <div class="stat-card-admin">
+                        <h3>Active Offers</h3>
+                        <div class="value" id="activeOffers">0</div>
+                    </div>
+                    <div class="stat-card-admin">
+                        <h3>Expiring Soon</h3>
+                        <div class="value" id="expiringSoon">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Members Section -->
+            <div id="membersSection" class="content-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Members Management</h1>
+                    <p>Manage gym members and their memberships</p>
+                </div>
+
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title-admin">All Members</h2>
+                        <button class="btn-primary" id="addMemberBtn">➕ Add Member</button>
+                    </div>
+
+                    <div class="controls">
+                        <input type="text" class="search-input" id="memberSearch" placeholder="🔍 Search members...">
+                        <select class="filter-select" id="memberFilter">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="expiring">Expiring Soon</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Plan</th>
+                                    <th>Join Date</th>
+                                    <th>Expiry</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTable">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; padding: 20px;">Loading
+                                        members...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plans Section -->
+            <div id="plansSection" class="content-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Plans Management</h1>
+                    <p>Create and manage membership plans</p>
+                </div>
+
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title-admin">Membership Plans</h2>
+                        <button class="btn-primary" id="addPlanBtn">➕ Add Plan</button>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Plan Name</th>
+                                    <th>Duration</th>
+                                    <th>Price</th>
+                                    <th>Features</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="plansTable">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 20px;">Loading
+                                        plans...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offers Section -->
+            <div id="offersSection" class="content-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>Offers Management</h1>
+                    <p>Create and manage promotional offers</p>
+                </div>
+
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2 class="section-title-admin">Special Offers</h2>
+                        <button class="btn-primary" id="addOfferBtn">➕ Add Offer</button>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Valid Until</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="offersTable">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 20px;">Loading
+                                        offers...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Member Modal -->
+    <div class="modal-overlay" id="memberModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="memberModalTitle">Add Member</h2>
+            </div>
+            <form id="memberForm">
+                <div class="form-group">
+                    <label class="form-label">Name *</label>
+                    <input type="text" class="form-input" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-input" id="memberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone *</label>
+                    <input type="tel" class="form-input" id="memberPhone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Plan *</label>
+                    <select class="form-select" id="memberPlan" required>
+                        <option value="">Choose a plan...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Join Date *</label>
+                    <input type="date" class="form-input" id="memberJoinDate" required>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Save Member</button>
+                    <button type="button" class="btn-secondary" onclick="closeMemberModal()"
+                        style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plan Modal -->
+    <div class="modal-overlay" id="planModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="planModalTitle">Add Plan</h2>
+            </div>
+            <form id="planForm">
+                <div class="form-group">
+                    <label class="form-label">Plan Name *</label>
+                    <input type="text" class="form-input" id="planName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Duration (Months) *</label>
+                    <input type="number" class="form-input" id="planDuration" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price (₹) *</label>
+                    <input type="number" class="form-input" id="planPrice" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Features</label>
+                    <ul class="feature-list" id="featureList"></ul>
+                    <button type="button" class="add-feature" onclick="addFeatureField()">➕ Add Feature</button>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+                        <input type="checkbox" id="planActive" checked>
+                        Active (visible on website)
+                    </label>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Save Plan</button>
+                    <button type="button" class="btn-secondary" onclick="closePlanModal()"
+                        style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Offer Modal -->
+    <div class="modal-overlay" id="offerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="offerModalTitle">Add Offer</h2>
+            </div>
+            <form id="offerForm">
+                <div class="form-group">
+                    <label class="form-label">Offer Title *</label>
+                    <input type="text" class="form-input" id="offerTitle" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea class="form-textarea" id="offerDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Valid Until *</label>
+                    <input type="date" class="form-input" id="offerValidUntil" required>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+                        <input type="checkbox" id="offerActive" checked>
+                        Active (visible on website)
+                    </label>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="flex: 1;">Save Offer</button>
+                    <button type="button" class="btn-secondary" onclick="closeOfferModal()"
+                        style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="supabase-config.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="admin.js"></script>
+
+</body>
+
+</html>
